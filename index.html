@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>『크리스마스 이야기』 주문서</title>
+<meta name="claude:search" content="크리스마스 이야기 엽서 세 종류의 수량을 고르고 이름, 연락처, 주소를 입력해 주문하는 모바일 주문서 페이지입니다. 고른 수량에 따라 합계 금액이 바로 계산되고, 입금 계좌를 복사할 수 있습니다. 흰 바탕에 검은 글자로 정리한 단정한 구글 폼 대체 화면입니다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#fff;--ink:#000;--org:#dc3c4c}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.65 "Gothic A1","Apple SD Gothic Neo","Noto Sans KR",sans-serif;overflow-x:clip;text-align:left}
+h1,h2,h3{font-weight:400;line-height:1.08;margin:0;letter-spacing:-.01em}
+p{margin:0}
+.wrap{max-width:760px;margin:0 auto;padding:0 20px}
+button,input,textarea{font:inherit;font-size:16px;color:inherit}
+:focus-visible{outline:3px solid var(--org);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.demo{font-size:15px;padding:10px 20px 0;opacity:.75;max-width:760px;margin:0 auto}
+.hero{padding:44px 20px 20px}
+.hero h1{font-weight:900;font-size:clamp(22px,5.6vw,36px);white-space:nowrap}
+.desc{padding-top:8px}
+.desc h2{font-size:15px;font-weight:700;margin:32px 0 8px}
+.desc .big{font-size:15px;font-weight:400;line-height:1.65}
+.desc .big+p{margin-top:0}
+.desc p+p{margin-top:2px}
+.ghost{border:1.5px solid var(--ink);background:transparent;padding:1px 8px;margin-left:6px;cursor:pointer;font-weight:400;font-size:15px;line-height:1.4;vertical-align:1px;position:relative}.ghost::after{content:"";position:absolute;inset:-10px -4px}
+.warn{color:var(--ink)}
+</style>
+<header class="hero wrap">
+  <h1>『크리스마스 이야기』 주문서</h1>
+  <div class="desc">
+    <h2>구매 및 배송 안내</h2>
+    <div class="big">엽서 한 장 가격: 4000원<br>배송 방법: 일반 우편<br>배송비: 무료</div>
+    <p>원하는 엽서 종류와 수량을 선택한 뒤 주문 정보를 입력해 주세요.</p>
+    <p>입금이 확인되면 순차적으로 발송합니다.</p>
+
+    <h2>입금 안내</h2>
+    <div class="big">입금 계좌: 토스뱅크 1002-5190-4907 <button type="button" class="ghost" id="copy">계좌 복사</button><br>예금주: 박나리</div>
+    <p>입금자명은 주문자 이름과 동일하게 입력해 주세요.</p>
+
+    <h2 class="warn">주문 전 확인해 주세요!!!</h2>
+    <p>일반 우편은 배송 과정에서 분실될 가능성이 있습니다. 발송 후 도착까지 약 3~5일이 걸릴 수 있으며,<br>우편물의 배송 과정과 위치를 조회할 수 없습니다. 이 점에 동의하시는 경우 주문해 주세요.</p>
+  </div>
+</header>
+
+<style>
+section{padding:36px 0}
+.cards{display:grid;gap:32px;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))}
+.pc{display:grid;gap:12px;align-content:start}
+.pc h3{font-size:15px;font-weight:700}
+.pc .no{margin-right:.4em}
+.pc .ph{aspect-ratio:1;background:var(--org);opacity:.9}
+.pc img{width:100%;aspect-ratio:1;object-fit:cover;display:block}
+.step{display:flex;align-items:center;justify-content:center;gap:6px}
+.step button{width:46px;height:44px;border:0;background:transparent;font-size:15px;font-weight:700;cursor:pointer}
+.step button:disabled{opacity:.3;cursor:default}
+.step output{font-weight:400;font-size:15px;min-width:3em;text-align:center}
+.req{color:var(--org)}
+</style>
+<main class="wrap">
+<form id="f" novalidate>
+<section>
+  <div class="cards" id="cards"></div>
+</section>
+
+<style>
+.fld{display:grid;gap:4px;margin-bottom:30px}
+.fld label,.fld .lb{font-weight:700;font-size:15px}
+.fld small{font-size:15px;white-space:pre-line}
+.fld input[type=text],.fld input[type=tel],.fld textarea{width:100%;padding:10px 0;border:0;border-bottom:2px solid var(--ink);background:transparent;border-radius:0}
+.fld textarea{min-height:80px;resize:vertical}
+.err{color:var(--org);font-size:15px;display:none}
+.bad .err{display:block}.bad input,.bad textarea{border-color:var(--org)!important}
+.chk{display:flex;gap:10px;align-items:center;cursor:pointer;padding:6px 0}
+.chk input{appearance:none;-webkit-appearance:none;width:16px;height:16px;border:0;border-radius:50%;background:#e8e8e8;flex:none;margin:0;cursor:pointer;transition:background .15s}.chk input:checked{background:var(--ink)}
+</style>
+<section style="padding-top:0">
+  <div class="fld"><label for="name">이름</label><input id="name" type="text" autocomplete="name"><span class="err">필수 질문입니다.</span></div>
+  <div class="fld"><label for="tel">연락처</label><small>배송 관련 안내를 받을 수 있는 연락처를 입력해 주세요.</small><input id="tel" type="tel" autocomplete="tel" inputmode="tel"><span class="err">필수 질문입니다.</span></div>
+  <div class="fld"><label for="addr">주소</label><small>우편번호와 상세 주소까지 정확히 입력해 주세요.</small><textarea id="addr" autocomplete="street-address"></textarea><span class="err">필수 질문입니다.</span></div>
+  <div class="fld" id="agreeBox"><span class="lb">개인정보 수집 안내</span><small>주문 확인과 엽서 발송을 위해 이름, 연락처, 주소를 수집합니다. 입력한 정보는 주문 처리와 배송 안내에만 사용됩니다.
+개인정보 수집 및 이용에 동의하시나요?</small>
+    <label class="chk"><input type="radio" name="agree" value="동의합니다"> <span>동의합니다</span></label>
+    <label class="chk"><input type="radio" name="agree" value="동의하지 않습니다"> <span>동의하지 않습니다</span></label>
+    <span class="err">필수 질문입니다.</span>
+  </div>
+</section>
+
+<style>
+.bar{position:sticky;bottom:0;background:var(--bg);margin:0 -20px;padding:12px 20px calc(12px + env(safe-area-inset-bottom));display:flex;gap:12px;align-items:center;justify-content:space-between;border-top:2px solid var(--ink)}
+.bar .sum{line-height:1.25}
+.bar .sum b{font-size:15px;font-weight:700;display:block}
+.bar .sum span{font-size:15px}
+.go{background:var(--ink);color:var(--bg);border:0;padding:10px 22px;min-height:46px;font-weight:700;font-size:15px;cursor:pointer}
+.go:disabled{opacity:.6}
+.toast{color:var(--org);min-height:1.6em;margin:0 0 10px;font-weight:400}
+</style>
+<p class="toast" id="msg" role="alert"></p>
+<div class="bar">
+  <div class="sum"><b id="total">0원</b><span id="count">엽서를 골라 주세요</span></div>
+  <button class="go" id="go" type="submit">주문하기</button>
+</div>
+</form>
+</main>
+
+<style>
+.done{position:fixed;inset:0;background:var(--bg);display:none;align-items:center;padding:20px;z-index:9;overflow:auto}
+.done.on{display:flex}
+.done .in{max-width:760px;width:100%;margin:0 auto}
+.done h2{font-size:clamp(26px,6vw,34px);margin-bottom:14px}
+.done p{font-size:15px;white-space:pre-line}
+.done pre{border:2px solid var(--ink);padding:12px;font-size:15px;white-space:pre-wrap;word-break:break-all}
+</style>
+<div class="done" id="done"><div class="in">
+  <h2 id="dT">주문이 접수됐어요</h2>
+  <p id="dP"></p>
+  <pre id="dPre" hidden></pre>
+  <button class="go" type="button" id="close" style="margin-top:16px">닫기</button>
+</div></div>
+
+<script>
+{
+// ===== 설정: 구글 폼과 연결되는 부분 =====
+const FORM_ID = '1FAIpQLSfe4-KRcZWZICs3ydOocc-_UPG_7g5MLBaA7smNYi1K9WnRqw';
+const ACTION = `https://docs.google.com/forms/d/e/${FORM_ID}/formResponse`;
+const PRICE = 4000;
+// img: 엽서 이미지 파일 경로 (예: 'img/01.jpg'). 비워 두면 자리 표시만 나와요.
+const CARDS = [
+  {no:'01', name:'괴물과 잔소리 쥐', entry:'entry.268225143',  img:'img/01.jpg'},
+  {no:'02', name:'윗집 천사',       entry:'entry.1892841659', img:'img/02.jpg'},
+  {no:'03', name:'쿠키 굽는 산타',   entry:'entry.1197990893', img:'img/03.jpg'},
+];
+const E = {name:'entry.1641650748', tel:'entry.108566580', addr:'entry.300894098', agree:'entry.198208960'};
+const MAX = 10;
+// =========================================
+
+const $ = id => document.getElementById(id);
+const qty = CARDS.map(() => 0);
+
+$('cards').innerHTML = CARDS.map((c,i) => `
+  <article class="pc">
+    <h3><span class="no">${c.no}</span>${c.name}</h3>
+    ${c.img ? `<img src="${c.img}" alt="${c.name} 엽서" loading="lazy">` : `<div class="ph" role="img" aria-label="${c.name} 엽서 이미지 자리"></div>`}
+    <div class="step">
+      <button type="button" data-i="${i}" data-d="-1" aria-label="${c.name} 하나 빼기">−</button>
+      <output id="q${i}">0개</output>
+      <button type="button" data-i="${i}" data-d="1" aria-label="${c.name} 하나 더하기">+</button>
+    </div>
+  </article>`).join('');
+
+function render(){
+  const n = qty.reduce((a,b)=>a+b,0);
+  qty.forEach((q,i) => {
+    $('q'+i).textContent = q + '개';
+    document.querySelector(`[data-i="${i}"][data-d="-1"]`).disabled = q<=0;
+    document.querySelector(`[data-i="${i}"][data-d="1"]`).disabled = q>=MAX;
+  });
+  $('total').textContent = (n*PRICE).toLocaleString('ko-KR') + '원';
+  $('count').textContent = n ? `엽서 ${n}장` : '엽서를 골라 주세요';
+}
+$('cards').addEventListener('click', e => {
+  const b = e.target.closest('button[data-i]'); if(!b) return;
+  const i = +b.dataset.i; qty[i] = Math.max(0, Math.min(MAX, qty[i] + +b.dataset.d)); render(); $('msg').textContent='';
+});
+render();
+
+$('copy').addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText('1002-5190-4907'); $('copy').textContent='복사했어요'; }
+  catch { $('copy').textContent='복사 안 됨'; }
+  setTimeout(()=>{$('copy').textContent='계좌 복사'},2000);
+});
+
+// 입력하던 내용 기억 (같은 브라우저에서만)
+const KEY='postcard-draft';
+try { const d = JSON.parse(localStorage.getItem(KEY)||'{}'); ['name','tel','addr'].forEach(k=>{ if(d[k]) $(k).value=d[k]; }); } catch {}
+['name','tel','addr'].forEach(k => $(k).addEventListener('input', () => {
+  $(k).closest('.fld').classList.remove('bad');
+  try { localStorage.setItem(KEY, JSON.stringify({name:$('name').value,tel:$('tel').value,addr:$('addr').value})); } catch {}
+}));
+const agrees = () => [...document.querySelectorAll('input[name=agree]:checked')].map(x=>x.value);
+document.querySelectorAll('input[name=agree]').forEach(x => x.addEventListener('change', () => $('agreeBox').classList.remove('bad')));
+
+$('f').addEventListener('submit', async e => {
+  e.preventDefault();
+  $('msg').textContent='';
+  let ok = true;
+  ['name','tel','addr'].forEach(k => { const bad = !$(k).value.trim(); $(k).closest('.fld').classList.toggle('bad', bad); if(bad) ok=false; });
+  if (!agrees().length) { $('agreeBox').classList.add('bad'); ok=false; }
+  const n = qty.reduce((a,b)=>a+b,0);
+  if (!n) { $('msg').textContent = '엽서를 한 장 이상 골라 주세요.'; ok=false; }
+  if (!ok) { if(!$('msg').textContent) $('msg').textContent='빠진 항목을 확인해 주세요.'; document.querySelector('.bad, #msg')?.scrollIntoView({behavior:'smooth',block:'center'}); return; }
+
+  const body = new URLSearchParams();
+  CARDS.forEach((c,i) => body.append(c.entry, qty[i] + '개'));
+  body.append(E.name, $('name').value.trim());
+  body.append(E.tel, $('tel').value.trim());
+  body.append(E.addr, $('addr').value.trim());
+  agrees().forEach(v => body.append(E.agree, v));
+
+  $('go').disabled = true; $('go').textContent = '보내는 중…';
+  const summary = `${$('name').value.trim()}님\n${qty.map((q,i)=>q?`${CARDS[i].name} ${q}개`:'').filter(Boolean).join(', ')}\n합계 ${(n*PRICE).toLocaleString('ko-KR')}원\n\n입금이 확인되면 순차적으로 발송합니다.`;
+  try {
+    await fetch(ACTION, {method:'POST', mode:'no-cors', body});
+    $('dT').textContent='주문이 접수됐어요'; $('dP').textContent=summary; $('dPre').hidden=true;
+    try { localStorage.removeItem(KEY); } catch {}
+  } catch {
+    // 미리보기 환경에서는 외부 전송이 막혀요. 실제로 보냈을 내용을 보여줘요.
+    $('dT').textContent='미리보기: 이렇게 전송돼요';
+    $('dP').textContent='이 미리보기 화면에서는 구글 폼으로 보내지 않아요. 직접 올린 주소에서는 아래 내용이 구글 폼 응답으로 들어가요.';
+    $('dPre').textContent = [...body].map(([k,v])=>`${k} = ${v}`).join('\n'); $('dPre').hidden=false;
+  }
+  $('done').classList.add('on');
+  $('go').disabled=false; $('go').textContent='주문하기';
+});
+$('close').addEventListener('click', () => $('done').classList.remove('on'));
+}
+</script>
+</body>
+</html>
